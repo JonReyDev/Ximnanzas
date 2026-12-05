@@ -5,6 +5,8 @@ import { build, resolveConfig } from 'vite';
 await build({ base: '/panel/', build: { outDir: 'dist/release/panel', emptyOutDir: true } });
 mkdirSync('dist/release', { recursive: true });
 cpSync('release/ximnanzas', 'dist/release', { recursive: true });
+cpSync('public/robots.txt', 'dist/release/robots.txt');
+cpSync('public/sitemap.xml', 'dist/release/sitemap.xml');
 
 const { define } = await resolveConfig({}, 'build', 'production', 'production');
 const config = {
